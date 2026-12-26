@@ -1,4 +1,4 @@
-import { Permission, IndexType } from "node-appwrite";
+import { Permission} from "node-appwrite";
 import { db, commentCollection } from "../name";
 import { databases } from "./config";
 

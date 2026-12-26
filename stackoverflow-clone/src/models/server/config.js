@@ -1,5 +1,5 @@
-import { Client, Avatars, Storage, Databases, Storage, Users } from 'node-appwrite';
-import env from '@/app/env';
+import { Client, Avatars, Storage, Databases, Users } from 'node-appwrite';
+import env from '@/app/env.js';
 
 const client = new Client()
     .setEndpoint(env.appwrite.endpoint)
