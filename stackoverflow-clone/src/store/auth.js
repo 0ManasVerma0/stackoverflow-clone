@@ -6,7 +6,7 @@ import { AppwriteException, ID, Models } from "appwrite";
 import { account } from "@/models/client/config";
 import { current } from "immer";
 
-export const userAuthStore = create(
+export const useAuthStore = create(
     persist(
         immer((set) => ({
             session: null,
