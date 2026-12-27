@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fa;
+  --foreground: #202124;
+  --muted: #6b7280;
+  --accent: #e66a2c;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #10151e;
+  --foreground: #e8edf5;
+  --muted: #a0acbc;
 }
 
 @theme inline {
@@ -12,15 +21,206 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Keep the existing Tailwind palette readable without duplicating dark: classes across the UI. */
+.dark :is([class~="bg-white"], [class~="bg-white/95"], [class~="bg-slate-50"]) {
+  background-color: #171e29;
+}
+
+.dark :is([class~="bg-slate-100"], [class~="bg-slate-50/70"]) {
+  background-color: #202937;
+}
+
+.dark :is([class~="bg-orange-50"], [class~="bg-orange-50/70"], [class~="bg-orange-100"], [class~="bg-orange-100/70"]) {
+  background-color: #30251c;
+}
+
+.dark [class~="bg-blue-100/50"] {
+  background-color: rgb(30 48 72 / 50%);
+}
+
+.dark [class~="bg-rose-50"] {
+  background-color: #321f27;
+}
+
+.dark [class~="bg-amber-50"] {
+  background-color: #332a1d;
+}
+
+.dark [class~="bg-slate-900"] {
+  background-color: #354154;
+}
+
+.dark :is([class~="border-slate-100"], [class~="border-slate-200"], [class~="border-slate-200/80"], [class~="border-slate-300"]) {
+  border-color: #303b4b;
+}
+
+.dark :is([class~="border-orange-100"], [class~="border-orange-200"]) {
+  border-color: #59402c;
+}
+
+.dark [class~="border-rose-200"] {
+  border-color: #673541;
+}
+
+.dark [class~="border-amber-200"] {
+  border-color: #64502f;
+}
+
+.dark [class~="divide-slate-100"] > :not(:last-child) {
+  border-color: #303b4b;
+}
+
+.dark [class~="text-slate-900"] {
+  color: #f3f6fb;
+}
+
+.dark [class~="text-slate-800"] {
+  color: #e1e7f0;
+}
+
+.dark [class~="text-slate-700"] {
+  color: #d0d8e4;
+}
+
+.dark [class~="text-slate-600"] {
+  color: #bec8d6;
+}
+
+.dark :is([class~="text-slate-500"], [class~="text-slate-400"]) {
+  color: #9aa7b9;
+}
+
+.dark :is([class~="text-orange-600"], [class~="text-orange-700"], [class~="text-orange-800"]) {
+  color: #ffb36f;
+}
+
+.dark [class~="text-rose-700"] {
+  color: #ff9eae;
+}
+
+.dark [class~="text-amber-800"] {
+  color: #f4cf87;
+}
+
+.dark [class~="hover:bg-slate-100"]:hover {
+  background-color: #273243;
+}
+
+.dark [class~="hover:bg-slate-50/70"]:hover {
+  background-color: #1c2532;
+}
+
+.dark [class~="hover:bg-slate-700"]:hover {
+  background-color: #46546a;
+}
+
+.dark [class~="hover:bg-orange-50"]:hover {
+  background-color: #30251c;
+}
+
+.dark [class~="hover:bg-orange-100"]:hover {
+  background-color: #3a2c20;
+}
+
+.dark :is([class~="hover:text-slate-900"]:hover, [class~="hover:text-slate-800"]:hover) {
+  color: #f3f6fb;
+}
+
+.dark .group:hover [class~="group-hover:text-orange-600"] {
+  color: #ffb36f;
+}
+
+.dark [class~="focus:bg-white"]:focus {
+  background-color: #171e29;
+}
+
+.dark [class~="placeholder:text-slate-400"]::placeholder {
+  color: #8794a6;
+}
+
+.dark [class~="shadow-slate-200/50"] {
+  --tw-shadow-color: rgb(0 0 0 / 35%);
+}
+
+html.dark .markdown-body {
+  color: #c7d0dc;
+}
+
+html.dark .markdown-body code {
+  background: #293343;
+}
+
+html.dark .markdown-body pre {
+  background: #0b1018;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #ffe1d2;
+  color: #803612;
+}
+
+.dark ::selection {
+  background: #5b3924;
+  color: #fff1e5;
+}
+
+.markdown-body {
+  color: #374151;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body :is(p, ul, ol, pre, blockquote) {
+  margin: 0.9rem 0;
+}
+
+.markdown-body :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.markdown-body pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #18212f;
+  padding: 1rem;
+  color: #e5e7eb;
+}
+
+.markdown-body code {
+  border-radius: 0.25rem;
+  background: #f1f3f5;
+  padding: 0.1rem 0.3rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9em;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-body a {
+  color: #2563eb;
+  text-decoration: underline;
 }
